@@ -1,14 +1,17 @@
 {
   "tournament_details": {
-    "name": "Test Tour",
+    "name": "Test Tour 1v1",
     "image_url": "",
+    "region": "South America",
+    "signup_open_time": "2024-12-20T18:50:00-03:00",
+    "start_time": "2024-12-20T19:00:00-03:00",
     "min_version": "0.56",
     "max_version": "0.65"
   },
   "game_settings": {
     "mode": "1v1",
-    "max_players": 16,
-    "maps": ["Block Dash", "Laser Tracer"],
+    "max_players": 2,
+    "maps": ["level19_block"],
     "allow_groups": true
   },
   "prizes": {
@@ -17,4 +20,3 @@
     "third_place": 100
   }
 }
-
