@@ -5,9 +5,7 @@ const getTournamentData = () => {
   return JSON.parse(fs.readFileSync('./config.json', 'utf8'));
 };
 
-let playerDatabase = {
-  "id_exemplo": { name: "Player1", gems: 50 }
-};
+let playerDatabase = {};
 
 fastify.get('/api/tournament/info', async (request, reply) => {
   const config = getTournamentData();
@@ -20,6 +18,9 @@ fastify.get('/api/tournament/info', async (request, reply) => {
   return {
     name: config.tournament_details.name,
     icon: config.tournament_details.image_url,
+    region: config.tournament_details.region,
+    signupTime: config.tournament_details.signup_open_time,
+    startTime: config.tournament_details.start_time,
     mode: config.game_settings.mode,
     maxPlayers: config.game_settings.max_players,
     maps: config.game_settings.maps,
@@ -28,24 +29,19 @@ fastify.get('/api/tournament/info', async (request, reply) => {
 });
 
 fastify.post('/api/player/reward', async (request, reply) => {
-  const { playerId, position } = request.body;
-  const config = getTournamentData();
+  const { playerId, amountToAdd } = request.body;
   
-  let rewardAmount = 0;
-  if (position === 1) rewardAmount = config.prizes.first_place;
-  else if (position === 2) rewardAmount = config.prizes.second_place;
-  else if (position === 3) rewardAmount = config.prizes.third_place;
-
-  if (playerDatabase[playerId]) {
-    playerDatabase[playerId].gems += rewardAmount;
-    return { 
-      success: true, 
-      added: rewardAmount, 
-      total: playerDatabase[playerId].gems 
-    };
+  if (!playerDatabase[playerId]) {
+    playerDatabase[playerId] = { gems: 0 };
   }
 
-  return reply.status(404).send({ error: "Jogador nao encontrado" });
+  playerDatabase[playerId].gems += amountToAdd;
+  
+  return { 
+    success: true, 
+    added: amountToAdd, 
+    newTotal: playerDatabase[playerId].gems 
+  };
 });
 
 const start = async () => {
@@ -56,4 +52,4 @@ const start = async () => {
   }
 };
 start();
-
+    
