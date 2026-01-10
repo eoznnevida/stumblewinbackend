@@ -1,0 +1,25 @@
+{
+  "name": "stumblewinbackend",
+  "version": "1.0.0",
+  "description": "Backend para gerenciamento de torneios Stumble Guys v0.56-0.65",
+  "main": "server.js",
+  "engines": {
+    "node": "18.x"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "fastify": "^4.24.3"
+  },
+  "keywords": [
+    "stumble-guys",
+    "tournament",
+    "backend",
+    "railway"
+  ],
+  "author": "Rkz7",
+  "license": "MIT"
+}
+
