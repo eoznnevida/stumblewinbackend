@@ -1,0 +1,20 @@
+{
+  "tournament_details": {
+    "name": "Test Tour",
+    "image_url": "",
+    "min_version": "0.56",
+    "max_version": "0.65"
+  },
+  "game_settings": {
+    "mode": "1v1",
+    "max_players": 16,
+    "maps": ["Block Dash", "Laser Tracer"],
+    "allow_groups": true
+  },
+  "prizes": {
+    "first_place": 1000,
+    "second_place": 500,
+    "third_place": 100
+  }
+}
+
